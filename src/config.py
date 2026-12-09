@@ -1,15 +1,15 @@
 CFG = {
-    "name": "rgb_baseline",            # used for output file names
+    "name": "rgb_lr3e4",
     "sensor": "RedEdge",
-    "channels": ["RGB"],               # next runs: ["RGB", "NIR"], ["RGB", "NIR", "NDVI"]
+    "channels": ["RGB"],
     "train_flights": ["000", "001", "002"],
-    "val_flights": ["004"],            # model selection only
+    "val_flights": ["004"],
     # Test flight 003 is NOT listed here. Use it once, at the end, with the chosen settings.
     "encoder": "resnet18",
-    "weights": None,                   # None keeps all input sets comparable
-    "lr": 1e-3,
+    "weights": None,
+    "lr": 3e-4,
     "batch_size": 4,
     "epochs": 25,
     "seed": 42,
-    "subset_frac": 1.0,                # use all valid frames
+    "subset_frac": 1.0,
 }

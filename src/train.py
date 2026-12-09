@@ -93,6 +93,7 @@ def main():
     model = smp.Unet(encoder_name=C["encoder"], encoder_weights=C["weights"],
                      in_channels=in_ch, classes=N_CLASSES).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=C["lr"])
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=C["epochs"])
     loss_fn = nn.CrossEntropyLoss(ignore_index=255)
 
     RESULTS.mkdir(exist_ok=True)
@@ -133,6 +134,7 @@ def main():
                                     round(m["rec_weed"], 5)])
         torch.save({"model": model.state_dict(), "epoch": epoch, "cfg": C},
                    MODELS / f"{C['name']}_epoch{epoch}.pt")
+        scheduler.step()
 
 
 if __name__ == "__main__":
