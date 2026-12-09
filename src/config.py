@@ -1,7 +1,7 @@
 CFG = {
-    "name": "rgb_seed7",
+    "name": "rgbnir_seed7",
     "sensor": "RedEdge",
-    "channels": ["RGB"],
+    "channels": ["RGB", "NIR"],
     "train_flights": ["000", "001", "002"],
     "val_flights": ["004"],
     # Test flight 003 is NOT listed here. Use it once, at the end, with the chosen settings.
