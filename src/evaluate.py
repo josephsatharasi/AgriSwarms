@@ -15,6 +15,7 @@ from train import collate_padded, confusion, metrics, N_CLASSES, DATA, RESULTS
 # Saved checkpoint from the RGB run (trained on 000, 001, 002; epoch 25)
 CKPT = Path("/content/drive/MyDrive/AgriSwarms/outputs/models/rgb_lr3e4_epoch25.pt")
 TEST_FLIGHTS = ["003"]
+CHANNELS = ["RGB"]  # must match the saved model, which was trained on RGB only
 
 
 def main():
@@ -22,7 +23,7 @@ def main():
     print(f"device: {device}")
 
     items = list_frames(DATA, TEST_FLIGHTS, CFG["sensor"])
-    ds = WeedMapDataset(items, CFG["channels"])
+    ds = WeedMapDataset(items, CHANNELS)
     dl = DataLoader(ds, batch_size=4, shuffle=False, num_workers=0,
                     collate_fn=collate_padded)
     print(f"test frames: {len(ds)}")
